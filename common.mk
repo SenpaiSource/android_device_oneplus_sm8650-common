@@ -103,6 +103,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sysconfig/qti_wlc_whitelist.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/qti_wlc_whitelist.xml
 
+# HWUI
+TARGET_USES_VULKAN := true
+
 # Init
 PRODUCT_PACKAGES += \
     fstab.qcom \
