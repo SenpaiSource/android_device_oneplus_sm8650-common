@@ -12,3 +12,11 @@ install_symlink {
     installed_location: "firmware/wlanmdsp.otaupdate",
     symlink_target: "/data/vendor/firmware/wlanmdsp.mbn",
 }
+
+prebuilt_hidl_interfaces {
+    name: "hidl_bluetooth_sar_interfaces",
+    interfaces: [
+        "vendor.qti.hardware.bluetooth_sar@1.0::IBluetoothSar",
+        "vendor.qti.hardware.bluetooth_sar@1.1::IBluetoothSar",
+    ],
+}

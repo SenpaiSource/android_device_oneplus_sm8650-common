@@ -112,6 +112,7 @@ PRODUCT_PACKAGES += \
     init.oplus.rc \
     init.qcom.early_boot.sh \
     init.qcom.post_boot.sh \
+    android.hardware.bluetooth@1.1-service-qti.rc \
     init.qcom.rc \
     init.qcom.recovery.rc \
     init.qcom.sh \
