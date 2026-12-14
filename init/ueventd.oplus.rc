@@ -20,6 +20,7 @@ firmware_directories /mnt/vendor/persist/display/
 
 # Haptics
 /dev/awinic_haptic                             0666    system  system
+/dev/si_haptic                                 0666    system  system
 
 # Memory
 /dev/block/bootdevice/by-name/ddr              0660    root    system
