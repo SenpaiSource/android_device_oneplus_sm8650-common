@@ -127,6 +127,11 @@ BOOT_SECURITY_PATCH := 2026-08-01
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
 # SEPolicy
+ifeq ($(filter device/qcom/sepolicy_vndr,$(BOARD_VENDOR_SEPOLICY_DIRS)),)
+include device/qcom/common/BoardConfigQcom.mk
+TARGET_EXCLUDE_QCOM_SEPOLICY := true
+endif
+
 include hardware/oplus/sepolicy/qti/SEPolicy.mk
 
 # UFS
