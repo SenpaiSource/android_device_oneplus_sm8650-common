@@ -155,7 +155,13 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('# echo always', 'echo always'),
     'vendor/bin/system_dlkm_modprobe.sh': blob_fixup()
         .regex_replace(r'.*\bzram or zsmalloc\b.*\n', '')
-        .regex_replace(r'-e "zram" -e "zsmalloc"', ''),
+        .regex_replace(r'-e "zram" -e "zsmalloc"', '')
+        .regex_replace(
+            r'\tif \[ ! -e \$\{dir\}/\*/modules\.load \]; then\n\t\tcontinue\n\tfi',
+            '\tif [ -e ${dir}/*/modules.load ]; then\n\t\tmod_dir=$(echo ${dir}/*)\n\telif [ -e ${dir}/modules.load ]; then\n\t\tmod_dir="${dir}"\n\telse\n\t\tcontinue\n\tfi',
+        )
+        .regex_replace(r'\$\{dir\}/\*/', '${mod_dir}/')
+        .regex_replace(r'-d \$\{mod_dir\}/', '-d ${mod_dir}'),
     'vendor/bin/vendor_modprobe.sh': blob_fixup()
         .regex_replace(r'\n.*OPLUS_BUG_STABILITY[\s\S]*?OPLUS_BUG_STABILITY.*\n', ''),
     (
