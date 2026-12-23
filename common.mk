@@ -99,6 +99,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
 
+# Allow QTI Workload Classifier to start its background service on APP_LAUNCH
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/sysconfig/qti_wlc_whitelist.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/qti_wlc_whitelist.xml
+
 # Init
 PRODUCT_PACKAGES += \
     fstab.qcom \
