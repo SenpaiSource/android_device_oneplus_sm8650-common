@@ -112,4 +112,10 @@
 
     <!-- If true, the display will be shifted around in ambient mode. -->
     <bool name="config_enableBurnInProtection">true</bool>
+
+    <!-- Path to battery state of health (SOH) sysfs file (e.g. 96%) -->
+    <string name="config_batterySohPath" translatable="false">/sys/class/oplus_chg/battery/battery_soh</string>
+
+    <!-- Path to battery maximum capacity sysfs file to read real degraded capacity (FCC) -->
+    <string name="config_batteryMaximumCapacityPath" translatable="false">/sys/class/oplus_chg/battery/battery_fcc</string>
 </resources>
