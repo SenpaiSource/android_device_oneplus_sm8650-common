@@ -197,6 +197,7 @@ blob_fixups: blob_fixups_user_type = {
             r'\1    user root\n'
         ),
     'vendor/etc/sensors/hals.conf': blob_fixup()
+        .regex_replace('sensors.fusionlight.so', 'sensors.qsh.so')
         .add_line_if_missing('sensors.udfps.so'),
     'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
         .regex_replace(r'\s*<instance>software</instance>', ''),
