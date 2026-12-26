@@ -207,6 +207,11 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('sensors.udfps.so'),
     'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
         .regex_replace(r'\s*<instance>software</instance>', ''),
+    'vendor/lib64/libWlanServiceJni.so': blob_fixup()
+        .sig_replace(
+            '1F 5C 00 39 00 01 C0 3D 08 F1 40 F8 3F 00 1C EB 00 00 80 3D 08 F0 00 F8',
+            '1F 10 00 39 08 25 89 52 28 C5 AA 72 3F 00 1C EB 08 00 00 B9 1F 20 03 D5',
+        ),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .add_needed('libcodec2_shim.so'),
     (
