@@ -144,11 +144,11 @@ if [ -d /proc/sys/walt ]; then
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy3/scaling_governor
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy7/scaling_governor
 
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
+	echo 10000 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy3/walt/down_rate_limit_us
+	echo 10000 > /sys/devices/system/cpu/cpufreq/policy3/walt/down_rate_limit_us
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy3/walt/up_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us
+	echo 4000 > /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us
 
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
@@ -156,12 +156,13 @@ if [ -d /proc/sys/walt ]; then
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/pl
 	echo 1 > /proc/sys/walt/sched_conservative_pl
 
-	echo 595200 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
+	echo 1113600 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
 
 	echo 1228800 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
 	echo 1286400 > /sys/devices/system/cpu/cpufreq/policy3/walt/hispeed_freq
 	echo 1459200 > /sys/devices/system/cpu/cpufreq/policy7/walt/hispeed_freq
 
+	echo 85 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_load
 	echo 85 > /sys/devices/system/cpu/cpufreq/policy3/walt/hispeed_load
 	echo 85 > /sys/devices/system/cpu/cpufreq/policy7/walt/hispeed_load
 
