@@ -85,10 +85,10 @@ if [ -d /proc/sys/walt ]; then
 	echo 1 > /sys/devices/system/cpu/cpu7/core_ctl/enable
 
 	# Setting b.L scheduler parameters
-	echo 71 95 > /proc/sys/walt/sched_upmigrate
-	echo 65 85 > /proc/sys/walt/sched_downmigrate
-	echo 85 > /proc/sys/walt/sched_group_downmigrate
-	echo 100 > /proc/sys/walt/sched_group_upmigrate
+	echo 65 85 > /proc/sys/walt/sched_upmigrate
+	echo 55 75 > /proc/sys/walt/sched_downmigrate
+	echo 70 > /proc/sys/walt/sched_group_downmigrate
+	echo 80 > /proc/sys/walt/sched_group_upmigrate
 	echo 1 > /proc/sys/walt/sched_walt_rotate_big_tasks
 	echo 51 > /proc/sys/walt/sched_min_task_util_for_boost
 	echo 35 > /proc/sys/walt/sched_min_task_util_for_colocation
@@ -136,8 +136,8 @@ if [ -d /proc/sys/walt ]; then
 	# Turn off scheduler boost at the end
 	echo 0 > /proc/sys/walt/sched_boost
 
-	# configure input boost settings
-	echo 1113600 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
+	# configure input boost settings (valid SM7675 OPP steps matching cliffs scroll floor)
+	echo 1113600 0 0 1190400 0 0 0 1094400 > /proc/sys/walt/input_boost/input_boost_freq
 	echo 120 > /proc/sys/walt/input_boost/input_boost_ms
 
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
