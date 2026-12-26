@@ -153,6 +153,11 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('lseek: 1'),
     'vendor/bin/init.kernel.post_boot-memory.sh': blob_fixup()
         .regex_replace('# echo always', 'echo always'),
+    'vendor/bin/init.qti.kernel.sh': blob_fixup()
+        .regex_replace(
+            r'\[ -f /vendor/bin/msm_irqbalance \]',
+            '[ -f /vendor/bin/msm_irqbalance ] && [ -f /vendor/etc/msm_irqbalance.conf ]',
+        ),
     'vendor/bin/system_dlkm_modprobe.sh': blob_fixup()
         .regex_replace(r'.*\bzram or zsmalloc\b.*\n', '')
         .regex_replace(r'-e "zram" -e "zsmalloc"', '')
