@@ -49,7 +49,7 @@ media.stagefright.enable-scan=true
 media.stagefright.thumbnail.prefer_hw_codecs=true
 mmp.enable.3g2=true
 persist.mm.enable.prefetch=true
-ro.media.recorder-max-base-layer-fps=60
+ro.media.recorder-max-base-layer-fps=125
 
 # Netmgr
 persist.data.df.agg.dl_pkt=10
