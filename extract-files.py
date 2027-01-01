@@ -153,9 +153,20 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('lseek: 1'),
     'vendor/bin/init.kernel.post_boot-memory.sh': blob_fixup()
         .regex_replace('# echo always', 'echo always'),
+    'vendor/bin/init.qti.kernel.sh': blob_fixup()
+        .regex_replace(
+            r'\[ -f /vendor/bin/msm_irqbalance \]',
+            '[ -f /vendor/bin/msm_irqbalance ] && [ -f /vendor/etc/msm_irqbalance.conf ]',
+        ),
     'vendor/bin/system_dlkm_modprobe.sh': blob_fixup()
         .regex_replace(r'.*\bzram or zsmalloc\b.*\n', '')
-        .regex_replace(r'-e "zram" -e "zsmalloc"', ''),
+        .regex_replace(r'-e "zram" -e "zsmalloc"', '')
+        .regex_replace(
+            r'\tif \[ ! -e \$\{dir\}/\*/modules\.load \]; then\n\t\tcontinue\n\tfi',
+            '\tif [ -e ${dir}/*/modules.load ]; then\n\t\tmod_dir=$(echo ${dir}/*)\n\telif [ -e ${dir}/modules.load ]; then\n\t\tmod_dir="${dir}"\n\telse\n\t\tcontinue\n\tfi',
+        )
+        .regex_replace(r'\$\{dir\}/\*/', '${mod_dir}/')
+        .regex_replace(r'-d \$\{mod_dir\}/', '-d ${mod_dir}'),
     'vendor/bin/vendor_modprobe.sh': blob_fixup()
         .regex_replace(r'\n.*OPLUS_BUG_STABILITY[\s\S]*?OPLUS_BUG_STABILITY.*\n', ''),
     (
@@ -194,6 +205,11 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('sensors.udfps.so'),
     'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
         .regex_replace(r'\s*<instance>software</instance>', ''),
+    'vendor/lib64/libWlanServiceJni.so': blob_fixup()
+        .sig_replace(
+            '1F 5C 00 39 00 01 C0 3D 08 F1 40 F8 3F 00 1C EB 00 00 80 3D 08 F0 00 F8',
+            '1F 10 00 39 08 25 89 52 28 C5 AA 72 3F 00 1C EB 08 00 00 B9 1F 20 03 D5',
+        ),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .add_needed('libcodec2_shim.so'),
     (
